@@ -1,0 +1,18 @@
+# SMTP_HOST=mail.karim-betkom.com
+# SMTP_PORT=465
+# SMTP_USER=public@karim-betkom.com
+# SMTP_PASS=T6HSK1b7hzMC
+# FROM_EMAIL=contact@karim-betkom.com
+
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+NEXTAUTH_URL=http://localhost:3000
+NEXT_AUTH_SECRET=DkZYpX3KL1Mw$$y0r6C5iOVZMdeeYx9KR3R1yHNKiqb4HpipTH7KCrxe8
+
+AUTH_SECRET=DkZYpX3KL1Mw$$y0r6C5iOVZMdeeYx9KR3R1yHNKiqb4HpipTH7KCrxe8
+NODE_ENV=development
+
+DB_USER=user
+DB_PASSWORD=password
+DB_NAME=clientdata
+DB_PORT=5432
+DATABASE_URL=postgresql://user:password@db:5432/clientdata?schema=public
