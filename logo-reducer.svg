@@ -1,0 +1,43 @@
+<svg 
+  width="100%" 
+  viewBox="150 94 108 108" 
+  role="img" 
+  xmlns="http://www.w3.org/2000/svg" 
+  style=""
+>
+  <title 
+    style="fill:rgb(0, 0, 0);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"
+  >
+    Logo FluxaraBank
+  </title>
+
+  <rect 
+    x="150" 
+    y="94" 
+    width="72" 
+    height="72" 
+    rx="8" 
+    fill="#0C2D5E" 
+    style="fill:rgb(12, 45, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"
+  />
+
+  <rect 
+    x="186" 
+    y="130" 
+    width="72" 
+    height="72" 
+    rx="8" 
+    fill="#0F6E56" 
+    style="fill:rgb(15, 110, 86);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"
+  />
+
+  <rect 
+    x="198" 
+    y="142" 
+    width="48" 
+    height="48" 
+    rx="4" 
+    fill="#0C2D5E" 
+    style="fill:rgb(12, 45, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"
+  />
+</svg>

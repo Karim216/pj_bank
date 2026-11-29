@@ -1,0 +1,470 @@
+<style>
+  #erd {
+    overflow-x: auto;
+  }
+
+  #erd svg {
+    min-width: 900px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin: 20px 0 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 4px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .leg-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+</style>
+
+<div class="section-title">Modèle de données — FluxaraBank MVP</div>
+
+<div class="legend">
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#EEEDFE;border:1.5px solid #7F77DD"></div> Utilisateurs & Auth
+  </div>
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#E1F5EE;border:1.5px solid #1D9E75"></div> Comptes & Finances
+  </div>
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#FAEEDA;border:1.5px solid #BA7517"></div> Transactions
+  </div>
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#E6F1FB;border:1.5px solid #378ADD"></div> KYC & Conformité
+  </div>
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#FAECE7;border:1.5px solid #D85A30"></div> Admin & Sécurité
+  </div>
+  <div class="leg-item">
+    <div class="leg-dot" style="background:#F1EFE8;border:1.5px solid #888780"></div> Phase 2/3
+  </div>
+</div>
+
+<div class="section-title">Valeurs des ENUMs</div>
+
+<div style="font-size:12px;line-height:1.6;color:var(--color-text-secondary);margin-bottom:16px;">
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="border:1px solid #ddd;padding:8px;text-align:left;">Category</th>
+        <th style="border:1px solid #ddd;padding:8px;text-align:left;">Enum Values</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>USERS.role</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">CUSTOMER</span>,
+          <span style="color:red;">ADMIN</span>,
+          <span style="color:purple;">COMPLIANCE_OFFICER</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>USERS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:green;">ACTIVE</span>,
+          <span style="color:red;">SUSPENDED</span>,
+          <span style="color:gray;">CLOSED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>KYC_DOCUMENTS.doc_type</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">PASSPORT</span>,
+          <span style="color:blue;">ID_CARD</span>,
+          <span style="color:blue;">DRIVER_LICENSE</span>,
+          <span style="color:teal;">PROOF_OF_ADDRESS</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>KYC_DOCUMENTS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:green;">APPROVED</span>,
+          <span style="color:red;">REJECTED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>ACCOUNTS.account_type</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">CURRENT</span>,
+          <span style="color:green;">SAVINGS</span>,
+          <span style="color:orange;">BUSINESS</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>ACCOUNTS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:green;">ACTIVE</span>,
+          <span style="color:red;">BLOCKED</span>,
+          <span style="color:gray;">CLOSED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>TRANSACTIONS.type</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">TRANSFER</span>,
+          <span style="color:green;">DEPOSIT</span>,
+          <span style="color:orange;">WITHDRAWAL</span>,
+          <span style="color:purple;">PAYMENT</span>,
+          <span style="color:gray;">EXCHANGE</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>TRANSACTIONS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:blue;">PROCESSING</span>,
+          <span style="color:green;">COMPLETED</span>,
+          <span style="color:red;">FAILED</span>,
+          <span style="color:gray;">CANCELLED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>TRANSACTIONS.network</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">INTERNAL</span>,
+          <span style="color:green;">SEPA</span>,
+          <span style="color:orange;">SWIFT</span>,
+          <span style="color:purple;">CRYPTO</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>TRANSACTION_LOGS.previous_status / new_status</strong>
+        </td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:blue;">PROCESSING</span>,
+          <span style="color:green;">COMPLETED</span>,
+          <span style="color:red;">FAILED</span>,
+          <span style="color:gray;">CANCELLED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>NOTIFICATIONS.channel</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">EMAIL</span>,
+          <span style="color:green;">SMS</span>,
+          <span style="color:orange;">PUSH</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>NOTIFICATIONS.type</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">TRANSACTION</span>,
+          <span style="color:green;">SECURITY</span>,
+          <span style="color:orange;">KYC</span>,
+          <span style="color:purple;">ACCOUNT</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>FEE_RULES.transaction_type</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:blue;">TRANSFER</span>,
+          <span style="color:green;">DEPOSIT</span>,
+          <span style="color:orange;">WITHDRAWAL</span>,
+          <span style="color:purple;">PAYMENT</span>,
+          <span style="color:gray;">EXCHANGE</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>LOANS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">PENDING</span>,
+          <span style="color:green;">APPROVED</span>,
+          <span style="color:blue;">ACTIVE</span>,
+          <span style="color:purple;">REPAID</span>,
+          <span style="color:red;">DEFAULTED</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ddd;padding:8px;"><strong>SAVINGS_PLANS.status</strong></td>
+        <td style="border:1px solid #ddd;padding:8px;">
+          <span style="color:orange;">DRAFT</span>,
+          <span style="color:green;">ACTIVE</span>,
+          <span style="color:blue;">MATURED</span>,
+          <span style="color:gray;">CLOSED</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="erd"></div>
+
+<script type="module">
+  import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  await document.fonts.ready;
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    themeVariables: {
+      darkMode: dark,
+      fontSize: '12px',
+      fontFamily: '"Anthropic Sans", sans-serif',
+      lineColor: '#73726c',
+      textColor: '#3d3d3a',
+      primaryColor: '#EEEDFE',
+      primaryBorderColor: '#7F77DD',
+      primaryTextColor: '#26215C',
+    },
+  });
+
+  const diagram = `erDiagram
+  
+    USERS {
+      uuid id PK
+      string email UK
+      string password_hash
+      string phone_number
+  
+      string first_name
+      string last_name
+      date date_of_birth
+  
+      string country_of_residence
+      string street_address
+      string address_line_2
+      string postal_code
+      string city
+  
+      enum role
+      enum status
+  
+      boolean is_2fa_enabled
+      string totp_secret
+  
+      string preferred_language
+  
+      timestamp email_verified_at
+      timestamp last_login_at
+  
+      timestamp created_at
+      timestamp updated_at
+  }
+  
+  
+  KYC_DOCUMENTS {
+    uuid id PK
+    uuid user_id FK
+    enum doc_type
+    string file_path
+    enum status
+    uuid reviewed_by FK
+    text rejection_reason
+    timestamp reviewed_at
+    timestamp submitted_at
+
+  }
+    
+    ACCOUNTS {
+      uuid id PK
+      uuid user_id FK
+      string account_number UK
+      string account_code UK
+      string iban UK
+      enum account_type
+      enum status
+      string currency_code FK
+      decimal balance
+      decimal available_balance
+      decimal daily_limit
+      timestamp activated_at
+      timestamp created_at
+
+    }
+      
+    ACCOUNT_SESSIONS {
+      uuid id PK
+      uuid account_id FK
+      string session_token UK
+      string ip_address
+      string user_agent
+      timestamp expires_at
+      timestamp created_at
+    }
+
+    CURRENCIES {
+      string code PK
+      string name
+      string symbol
+      boolean is_active
+      boolean is_crypto
+      decimal min_transaction
+      decimal max_transaction
+    }
+  
+    EXCHANGE_RATES {
+      uuid id PK
+      string from_currency FK
+      string to_currency FK
+      decimal rate
+      decimal markup_percent
+      timestamp fetched_at
+    }
+  
+    TRANSACTIONS {
+      uuid id PK
+      string reference UK
+      uuid sender_account_id FK
+      uuid receiver_account_id FK
+      decimal amount
+      string currency_code FK
+      decimal fee_amount
+      decimal exchange_rate
+      enum type
+      enum status
+      enum network
+      string external_ref
+      text description
+      string beneficiary_name
+      string beneficiary_iban
+      string beneficiary_bic
+      timestamp executed_at
+      timestamp created_at
+    }
+  
+    TRANSACTION_LOGS {
+      uuid id PK
+      uuid transaction_id FK
+      enum previous_status
+      enum new_status
+      text note
+      uuid changed_by FK
+      timestamp created_at
+    }
+  
+    NOTIFICATIONS {
+      uuid id PK
+      uuid user_id FK
+      uuid transaction_id FK
+      enum channel
+      enum type
+      string subject
+      text body
+      boolean is_read
+      timestamp sent_at
+      timestamp read_at
+    }
+  
+    FEE_RULES {
+      uuid id PK
+      enum transaction_type
+      string currency_code FK
+      decimal flat_fee
+      decimal percent_fee
+      decimal min_fee
+      decimal max_fee
+      boolean is_active
+      timestamp created_at
+    }
+  
+    AUDIT_LOGS {
+      uuid id PK
+      uuid actor_id FK
+      string action
+      string entity_type
+      uuid entity_id
+      jsonb payload
+      string ip_address
+      timestamp created_at
+    }
+  
+    LOANS {
+      uuid id PK
+      uuid user_id FK
+      uuid account_id FK
+      decimal amount
+      decimal interest_rate
+      integer duration_months
+      enum status
+      decimal monthly_payment
+      decimal remaining_balance
+      timestamp disbursed_at
+      timestamp created_at
+    }
+  
+    SAVINGS_PLANS {
+      uuid id PK
+      uuid user_id FK
+      uuid account_id FK
+      string name
+      decimal interest_rate
+      integer term_months
+      decimal initial_amount
+      enum status
+      timestamp maturity_date
+      timestamp created_at
+    }
+  
+    USERS ||--o{ KYC_DOCUMENTS : "soumet"
+    USERS ||--o{ ACCOUNTS : "possède"
+    USERS ||--o{ NOTIFICATIONS : "reçoit"
+    USERS ||--o{ LOANS : "contracte"
+    USERS ||--o{ SAVINGS_PLANS : "souscrit"
+    ACCOUNTS ||--o{ ACCOUNT_SESSIONS : "ouvre"
+    ACCOUNTS ||--o{ TRANSACTIONS : "émet"
+    ACCOUNTS ||--o{ TRANSACTIONS : "reçoit"
+    ACCOUNTS ||--|{ CURRENCIES : "dénominée en"
+    ACCOUNTS ||--o{ LOANS : "alimentée par"
+    ACCOUNTS ||--o{ SAVINGS_PLANS : "liée à"
+    TRANSACTIONS ||--o{ TRANSACTION_LOGS : "tracée par"
+    TRANSACTIONS ||--o{ NOTIFICATIONS : "déclenche"
+    CURRENCIES ||--o{ EXCHANGE_RATES : "source"
+    CURRENCIES ||--o{ EXCHANGE_RATES : "cible"
+    CURRENCIES ||--o{ FEE_RULES : "soumise à"
+  `;
+
+  const { svg } = await mermaid.render('erd-svg', diagram);
+  document.getElementById('erd').innerHTML = svg;
+
+  document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+    const firstPath = node.querySelector('path[d]');
+    if (!firstPath) return;
+    const d = firstPath.getAttribute('d');
+    const nums = d.match(/-?[\d.]+/g)?.map(Number);
+    if (!nums || nums.length < 8) return;
+    const xs = [nums[0], nums[2], nums[4], nums[6]];
+    const ys = [nums[1], nums[3], nums[5], nums[7]];
+    const x = Math.min(...xs), y = Math.min(...ys);
+    const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', y);
+    rect.setAttribute('width', w); rect.setAttribute('height', h);
+    rect.setAttribute('rx', '8');
+    for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+      if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+    }
+    firstPath.replaceWith(rect);
+  });
+
+  document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => {
+    p.setAttribute('stroke', 'none');
+  });
+</script>

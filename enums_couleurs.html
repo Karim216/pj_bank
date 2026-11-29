@@ -1,0 +1,70 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; font-family: Arial, sans-serif; padding: 24px; color: #C8D8EA; }
+.title { font-size: 11px; font-weight: 600; color: #444; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #0d1a28; flex-wrap: wrap; }
+.label { font-size: 12px; color: #4A8FC0; min-width: 280px; flex-shrink: 0; }
+.label strong { color: #7aaee0; }
+.values { display: flex; flex-wrap: wrap; gap: 6px; }
+.val { padding: 2px 9px; border-radius: 4px; font-size: 11px; font-weight: 600; border: 1px solid; }
+
+.green  { color: #1D9E75; background: #03180f; border-color: #0a3a28; }
+.orange { color: #d4870f; background: #1a1000; border-color: #3a2200; }
+.red    { color: #e07050; background: #1f0800; border-color: #3a1500; }
+.blue   { color: #7aaee0; background: #060e1a; border-color: #0C2D5E; }
+.purple { color: #a080e0; background: #120a20; border-color: #3a2060; }
+.grey   { color: #555; background: #0a0a0a; border-color: #222; }
+.teal   { color: #5ac8d8; background: #041418; border-color: #0a3040; }
+</style>
+
+<div class="title">Valeurs des ENUMs</div>
+<div id="list"></div>
+
+<script>
+const C = {
+  CUSTOMER:'blue', ADMIN:'red', COMPLIANCE_OFFICER:'purple',
+  PENDING:'orange', ACTIVE:'green', SUSPENDED:'red', CLOSED:'grey',
+  PASSPORT:'blue', ID_CARD:'blue', DRIVER_LICENSE:'blue', PROOF_OF_ADDRESS:'teal',
+  APPROVED:'green', REJECTED:'red',
+  CURRENT:'blue', SAVINGS:'green', BUSINESS:'purple',
+  BLOCKED:'red',
+  TRANSFER:'blue', DEPOSIT:'green', WITHDRAWAL:'teal', PAYMENT:'purple', EXCHANGE:'orange',
+  PROCESSING:'teal', COMPLETED:'green', FAILED:'red', CANCELLED:'grey',
+  INTERNAL:'blue', SEPA:'green', SWIFT:'purple', CRYPTO:'orange',
+  EMAIL:'blue', SMS:'teal', PUSH:'purple',
+  TRANSACTION:'blue', SECURITY:'red', KYC:'teal', ACCOUNT:'purple',
+  REPAID:'green', DEFAULTED:'red',
+  DRAFT:'grey', MATURED:'purple',
+};
+
+const data = [
+  ['USERS.role', ['CUSTOMER','ADMIN','COMPLIANCE_OFFICER']],
+  ['USERS.status', ['PENDING','ACTIVE','SUSPENDED','CLOSED']],
+  ['KYC_DOCUMENTS.doc_type', ['PASSPORT','ID_CARD','DRIVER_LICENSE','PROOF_OF_ADDRESS']],
+  ['KYC_DOCUMENTS.status', ['PENDING','APPROVED','REJECTED']],
+  ['ACCOUNTS.account_type', ['CURRENT','SAVINGS','BUSINESS']],
+  ['ACCOUNTS.status', ['PENDING','ACTIVE','BLOCKED','CLOSED']],
+  ['TRANSACTIONS.type', ['TRANSFER','DEPOSIT','WITHDRAWAL','PAYMENT','EXCHANGE']],
+  ['TRANSACTIONS.status', ['PENDING','PROCESSING','COMPLETED','FAILED','CANCELLED']],
+  ['TRANSACTIONS.network', ['INTERNAL','SEPA','SWIFT','CRYPTO']],
+  ['TRANSACTION_LOGS.previous_status / new_status', ['PENDING','PROCESSING','COMPLETED','FAILED','CANCELLED']],
+  ['NOTIFICATIONS.channel', ['EMAIL','SMS','PUSH']],
+  ['NOTIFICATIONS.type', ['TRANSACTION','SECURITY','KYC','ACCOUNT']],
+  ['FEE_RULES.transaction_type', ['TRANSFER','DEPOSIT','WITHDRAWAL','PAYMENT','EXCHANGE']],
+  ['LOANS.status', ['PENDING','APPROVED','ACTIVE','REPAID','DEFAULTED']],
+  ['SAVINGS_PLANS.status', ['DRAFT','ACTIVE','MATURED','CLOSED']],
+];
+
+const list = document.getElementById('list');
+data.forEach(([label, values]) => {
+  const dot = label.indexOf('.');
+  const table = label.slice(0, dot);
+  const field = label.slice(dot + 1);
+  list.innerHTML += `
+    <div class="row">
+      <div class="label"><strong>${table}</strong>.${field}</div>
+      <div class="values">${values.map(v => `<span class="val ${C[v]||'grey'}">${v}</span>`).join('')}</div>
+    </div>`;
+});
+</script>
